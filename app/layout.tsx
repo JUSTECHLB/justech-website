@@ -51,9 +51,13 @@ export const metadata: Metadata = {
 	icons: {
 		icon: "/favicon.ico",
 	},
-	// Google Search Console verification
+	// Google Search Console and ChatGPT Business verification
 	verification: {
 		google: "2S2GPbcMRUzlWyQNYIsfRbMoe3kVd5tbHAGghQNiRdA",
+		other: {
+			"business-profile-verification":
+				"FzByn0TKbYiYXH_wtzhY3xdTiok_AobJawflgzVzPrA",
+		},
 	},
 };
 
