@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import HeroEyebrow from "@/components/marketing/hero-eyebrow";
 import JsonLd from "@/components/seo/json-ld";
 import { faqSchema } from "@/lib/schema";
 import { discoveryLinkProps } from "@/lib/links";
@@ -229,36 +230,20 @@ export default function ServicesPage() {
 
         <div className="container relative z-10 mx-auto px-6">
           <div className="mx-auto max-w-4xl text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="mb-6 inline-flex items-center rounded-full border border-blue/20 bg-dark-lighter/60 px-5 py-2 text-sm text-blue-light"
-            >
-              Services
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.05 }}
-              className="mb-6 text-5xl font-bold leading-tight md:text-7xl"
-            >
-              Every service,
+            <h1 className="mb-6 text-5xl font-bold leading-tight md:text-7xl">
+              <span className="mx-auto block w-fit max-w-full">
+                <HeroEyebrow>Software, web, and SEO services in Lebanon</HeroEyebrow>
+              </span>
+              Every service,{" "}
               <br />
               <span className="gradient-text">tied to a number</span>
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.12 }}
-              className="mx-auto mb-10 max-w-3xl text-lg text-gray-400 md:text-xl"
-            >
+            <p className="mx-auto mb-10 max-w-3xl text-lg text-gray-400 md:text-xl">
               Seven services across three pillars: scaling revenue, automating
               operations, and modernizing the technology underneath. Every
               engagement starts with a free discovery call.
-            </motion.p>
+            </p>
 
             <motion.div
               initial={{ opacity: 0, y: 22 }}

@@ -12,7 +12,7 @@ import JsonLd from "@/components/seo/json-ld";
 import { serviceSchema } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata({
-	title: "AI and Machine Learning",
+	title: "AI Integration & Machine Learning in Lebanon",
 	description:
 		"AI that connects to the systems you already run. Document extraction, ticket routing, forecasting, and internal copilots, built and deployed by engineers in Beirut.",
 	path: "/ai",
@@ -75,7 +75,7 @@ export default function AiPage() {
 				id="schema-service"
 			/>
 			<PageHero
-				eyebrow="AI & Machine Learning"
+				eyebrow="AI integration in Lebanon"
 				title={
 					<>
 						Most AI projects fail at{" "}

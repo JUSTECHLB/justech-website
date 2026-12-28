@@ -11,7 +11,7 @@ import JsonLd from "@/components/seo/json-ld"
 import { serviceSchema } from "@/lib/schema"
 
 export const metadata: Metadata = pageMetadata({
-  title: "Tech Transformation",
+  title: "Cloud Migration & Legacy Modernization in Lebanon",
   description:
     "AWS migration, legacy modernization, and custom application development for systems that have outgrown their foundations.",
   path: "/tech-transformation",

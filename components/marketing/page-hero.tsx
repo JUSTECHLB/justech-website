@@ -4,10 +4,12 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import HeroEyebrow from "@/components/marketing/hero-eyebrow";
 import OrbitGraphic from "@/components/marketing/orbit-graphic";
 import { DISCOVERY_CALL_LABEL, discoveryLinkProps } from "@/lib/links";
 
 type PageHeroProps = {
+	/** Part of the H1, so write it as the phrase people search for. */
 	eyebrow: string;
 	title: React.ReactNode;
 	lede: string;
@@ -22,7 +24,6 @@ type PageHeroProps = {
 	};
 };
 
-// Same entrance rhythm as the pillar heroes: each element trails the last.
 const rise = {
 	initial: { opacity: 0, y: 22 },
 	animate: { opacity: 1, y: 0 },
@@ -54,29 +55,16 @@ export default function PageHero({
 					}
 				>
 					<div className={orbit ? "" : "max-w-4xl"}>
-						<motion.span
-							{...rise}
-							transition={{ duration: 0.6 }}
-							className="inline-block px-4 py-2 bg-blue/10 rounded-full text-blue-light text-sm font-medium mb-6"
-						>
-							{eyebrow}
-						</motion.span>
-
-						<motion.h1
-							{...rise}
-							transition={{ duration: 0.7, delay: 0.05 }}
-							className="text-4xl md:text-6xl font-bold mb-8 leading-[1.1] tracking-tight"
-						>
+						{/* The heading and lede are the largest paint on mobile, so
+						    they are not faded in: hidden text waits for JavaScript. */}
+						<h1 className="text-4xl md:text-6xl font-bold mb-8 leading-[1.1] tracking-tight">
+							<HeroEyebrow>{eyebrow}</HeroEyebrow>
 							{title}
-						</motion.h1>
+						</h1>
 
-						<motion.p
-							{...rise}
-							transition={{ duration: 0.7, delay: 0.12 }}
-							className="text-xl text-gray-400 max-w-2xl leading-relaxed mb-10"
-						>
+						<p className="text-xl text-gray-400 max-w-2xl leading-relaxed mb-10">
 							{lede}
-						</motion.p>
+						</p>
 
 						<motion.div
 							{...rise}

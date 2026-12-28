@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import HeroEyebrow from "@/components/marketing/hero-eyebrow";
 import { useEffect, useState } from "react";
 import { discoveryLinkProps } from "@/lib/links";
 
@@ -151,44 +152,26 @@ export default function BusinessHero() {
 				<div className="flex flex-col lg:flex-row items-center gap-12">
 					<motion.div
 						className="flex-1 z-10"
-						initial={{ opacity: 0, y: 20 }}
-						animate={isLoaded ? { opacity: 1, y: 0 } : {}}
+						initial={{ y: 20 }}
+						animate={isLoaded ? { y: 0 } : {}}
 						transition={{ duration: 0.7, ease: "easeOut" }}
 					>
-						<motion.div
-							className="inline-block mb-4 px-4 py-1.5 bg-gradient-to-r from-blue/10 to-indigo/10 rounded-full backdrop-blur-sm border border-white/10"
-							initial={{ opacity: 0, x: -20 }}
-							animate={isLoaded ? { opacity: 1, x: 0 } : {}}
-							transition={{ duration: 0.5, delay: 0.2 }}
-						>
-							<span className="text-sm font-medium text-blue-light">
-								Transform Your Business
-							</span>
-						</motion.div>
-
-						<motion.h1
-							className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight"
-							initial={{ opacity: 0 }}
-							animate={isLoaded ? { opacity: 1 } : {}}
-							transition={{ duration: 0.7, delay: 0.3 }}
-						>
+						<h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+							<HeroEyebrow>
+								Business process automation in Lebanon
+							</HeroEyebrow>
 							Stop running your business on <br />
 							<span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-light via-blue to-indigo">
 								spreadsheets and WhatsApp.
 							</span>
-						</motion.h1>
+						</h1>
 
-						<motion.p
-							className="text-lg text-gray-300 mb-8 max-w-xl"
-							initial={{ opacity: 0 }}
-							animate={isLoaded ? { opacity: 1 } : {}}
-							transition={{ duration: 0.7, delay: 0.4 }}
-						>
+						<p className="text-lg text-gray-300 mb-8 max-w-xl">
 							Manual work doesn't announce itself. It hides in the
 							hour someone spends retyping invoices, the report
 							that takes two days to assemble, the order that got
 							missed because it lived in a chat thread.
-						</motion.p>
+						</p>
 
 						<motion.div
 							className="flex flex-wrap gap-4 mb-8"

@@ -82,7 +82,7 @@ export default function WebDesignPage() {
 			/>
 
 			<PageHero
-				eyebrow="Website Design"
+				eyebrow="Website design in Lebanon"
 				title={
 					<>
 						A site that says what you do in{" "}

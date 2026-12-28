@@ -32,9 +32,9 @@ export default function UniqueSellingPoints() {
 		},
 		{
 			icon: <BarChart4 className="w-8 h-8" />,
-			title: "Guaranteed ROI",
+			title: "Measured Outcomes",
 			description:
-				"We're so confident in our approach that we guarantee a minimum 2x return on your investment within the first year.",
+				"We agree on the metric before we build, such as hours saved per week or error rate, and judge the work against it.",
 			color: "from-cyan-600 to-cyan-400",
 			delay: 0.4,
 		},

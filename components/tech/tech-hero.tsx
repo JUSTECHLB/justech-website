@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import HeroEyebrow from "@/components/marketing/hero-eyebrow";
 import { discoveryLinkProps } from "@/lib/links";
 
 export default function TechHero() {
@@ -612,15 +613,15 @@ export default function TechHero() {
 				<div className="flex flex-col lg:flex-row items-center gap-12">
 					<div className="flex-1">
 						<motion.div
-							initial={{ opacity: 0, y: 20 }}
-							animate={isLoaded ? { opacity: 1, y: 0 } : {}}
+							initial={{ y: 20 }}
+							animate={isLoaded ? { y: 0 } : {}}
 							transition={{ duration: 0.5 }}
 							className="mb-6"
 						>
-							<span className="inline-block py-1 px-3 rounded-full text-sm font-medium bg-gradient-to-r from-blue/20 to-indigo/20 text-blue border border-blue/20 mb-4">
-								Tech Transformation
-							</span>
 							<h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+								<HeroEyebrow>
+									Cloud migration and legacy modernization in Lebanon
+								</HeroEyebrow>
 								Infrastructure that survives <br />
 								<span className="gradient-text">
 									your next growth stage.

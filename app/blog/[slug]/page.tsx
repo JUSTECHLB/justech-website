@@ -5,20 +5,25 @@ import type { Metadata } from "next"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import JsonLd from "@/components/seo/json-ld"
-import { breadcrumbSchema } from "@/lib/schema"
+import Link from "next/link"
+import { breadcrumbSchema, founderSchema } from "@/lib/schema"
 import { pageMetadata } from "@/lib/seo"
-import { SITE_NAME, absoluteUrl } from "@/lib/site"
+import { absoluteUrl } from "@/lib/site"
 
 interface BlogPost {
   title: string
   date: string
-  image: string
+  updated?: string
+  image?: string
   category: string
   readTime: string
   content: string
   excerpt: string
   featured?: boolean
 }
+
+// Every post is prerendered, so any other slug is a 404 rather than a file error.
+export const dynamicParams = false
 
 export async function generateStaticParams() {
   const postsDir = path.join(process.cwd(), "content/blog")
@@ -72,8 +77,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     url: absoluteUrl(`/blog/${slug}`),
     mainEntityOfPage: absoluteUrl(`/blog/${slug}`),
     ...(post.image ? { image: absoluteUrl(post.image) } : {}),
-    ...(published ? { datePublished: published, dateModified: published } : {}),
-    author: { "@type": "Organization", name: SITE_NAME },
+    ...(published ? { datePublished: published, dateModified: isoDate(data.updated) ?? published } : {}),
+    author: {
+      "@type": "Person",
+      "@id": founderSchema["@id"],
+      name: founderSchema.name,
+      url: founderSchema.url,
+    },
     publisher: { "@id": `${absoluteUrl("/")}#organization` },
     articleSection: post.category,
     inLanguage: "en",
@@ -114,8 +124,25 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <div className="flex justify-center flex-wrap items-center gap-4 text-gray-400">
             <div className="flex items-center gap-2">
               <span className="w-1 h-1 bg-blue-400 rounded-full"></span>
-              <time className="font-medium">{post.date}</time>
+              <span className="font-medium">
+                By{" "}
+                <Link href="/about" className="text-blue-300 hover:underline">
+                  {founderSchema.name}
+                </Link>
+              </span>
             </div>
+            <div className="flex items-center gap-2">
+              <span className="w-1 h-1 bg-blue-400 rounded-full"></span>
+              <time dateTime={published} className="font-medium">{post.date}</time>
+            </div>
+            {post.updated && (
+              <div className="flex items-center gap-2">
+                <span className="w-1 h-1 bg-blue-400 rounded-full"></span>
+                <span className="font-medium">
+                  Updated <time dateTime={isoDate(post.updated)}>{post.updated}</time>
+                </span>
+              </div>
+            )}
             <div className="flex items-center gap-2">
               <span className="w-1 h-1 bg-blue-400 rounded-full"></span>
               <span className="font-medium">{post.readTime}</span>
@@ -133,7 +160,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <div className="max-w-5xl mx-auto px-6 py-12 fade-up relative z-10">
           <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-blue-400/20 hover:border-blue-400/40 transition-all duration-500 group">
             <img
-              src={post.image || "/placeholder.svg"}
+              src={post.image}
               alt={post.title}
               className="w-full h-auto object-cover aspect-video group-hover:scale-105 transition-transform duration-700"
             />
@@ -154,10 +181,27 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{
+              // The page already has an H1 from the frontmatter title.
               h1: ({ children }) => (
-                <h1 className="text-4xl font-bold text-blue-400 mb-6 mt-12 first:mt-0 border-l-4 border-blue-400 pl-4">
+                <h2 className="text-2xl font-bold text-white mb-4 mt-8">
                   {children}
-                </h1>
+                </h2>
+              ),
+              table: ({ children }) => (
+                <div className="my-6 overflow-x-auto rounded-lg border border-white/10">
+                  <table className="w-full min-w-[480px] text-left text-gray-300">{children}</table>
+                </div>
+              ),
+              th: ({ children }) => (
+                <th className="border-b border-white/10 bg-white/5 px-4 py-3 font-semibold text-white">{children}</th>
+              ),
+              td: ({ children }) => (
+                <td className="border-b border-white/5 px-4 py-3 align-top">{children}</td>
+              ),
+              a: ({ href, children }) => (
+                <Link href={href ?? "#"} className="text-blue-300 underline underline-offset-4 hover:text-blue-200">
+                  {children}
+                </Link>
               ),
               h2: ({ children }) => (
                 <h2 className="text-2xl font-bold text-white mb-4 mt-8 flex items-center gap-2">

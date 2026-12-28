@@ -6,7 +6,7 @@ import type { Metadata } from "next"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata({
-  title: "Blog",
+  title: "Software, SEO & AI Blog",
   description:
     "Notes on software engineering, web development, SEO, and automation from the JUSTECH team in Beirut.",
   path: "/blog",
@@ -19,8 +19,12 @@ interface BlogPost {
   category: string
   date: string
   readTime: string
-  image: string
+  updated?: string
+  image?: string
 }
+
+/** Frontmatter dates are DD-MM-YYYY, which Date cannot parse. */
+const sortKey = (date: string) => date.split("-").reverse().join("-")
 
 function getAllPosts(): BlogPost[] {
   const postsDir = path.join(process.cwd(), "content/blog")
@@ -37,16 +41,16 @@ function getAllPosts(): BlogPost[] {
       const content = fs.readFileSync(path.join(postsDir, file), "utf8")
       const { data } = matter(content)
       return { slug, ...data } as BlogPost
-    }).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    }).sort((a, b) => sortKey(b.date).localeCompare(sortKey(a.date)))
 }
 
-export default function BlogPage({ 
+export default async function BlogPage({ 
   searchParams 
 }: { 
-  searchParams: { [key: string]: string | string[] | undefined }
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
   const posts = getAllPosts()
-  const selectedCategory = searchParams.category as string || "All"
+  const selectedCategory = ((await searchParams).category as string) || "All"
   const categories = ["All", ...new Set(posts.map(post => post.category))]
   const filteredPosts = selectedCategory === "All" ? posts : posts.filter(post => post.category === selectedCategory)
 
@@ -63,7 +67,7 @@ export default function BlogPage({
           {categories.map((category) => (
             <Link
               key={category}
-              href={category === "All" ? "/blog" : `/blog?category=${category}`}
+              href={category === "All" ? "/blog" : `/blog?category=${encodeURIComponent(category)}`}
               className={`px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 ${
                 selectedCategory === category
                   ? "bg-[#3B9EFF] text-white  shadow-blue-500/25"
@@ -82,6 +86,7 @@ export default function BlogPage({
               href={`/blog/${post.slug}`}
               className="group bg-[#121218]/70 backdrop-blur-sm border border-white/10 hover:border-[#3B9EFF]/50 rounded-2xl overflow-hidden shadow-[0_0_10px_rgba(0,0,0,0.4)] hover:shadow-[0_0_20px_rgba(59,158,255,0.15)] transition-all duration-500"
             >
+              {post.image ? (
               <div className="aspect-video overflow-hidden relative">
                 <img
                   src={post.image}
@@ -90,6 +95,14 @@ export default function BlogPage({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/90 via-transparent to-transparent opacity-70" />
               </div>
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="aspect-video flex items-center justify-center bg-gradient-to-br from-blue/30 via-dark-lighter to-indigo/30"
+                >
+                  <img src="/jt.webp" alt="" className="h-16 w-16 object-contain opacity-80" />
+                </div>
+              )}
 
               <div className="p-6">
                 <div className="flex items-center justify-between text-sm text-white/40 mb-3">
@@ -110,7 +123,7 @@ export default function BlogPage({
                 </p>
 
                 <time className="text-xs text-white/40 mt-4 block">
-                  {post.date}
+                  {post.updated ? `Updated ${post.updated}` : post.date}
                 </time>
               </div>
             </Link>

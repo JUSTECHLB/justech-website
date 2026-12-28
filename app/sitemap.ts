@@ -61,20 +61,19 @@ function blogEntries(): MetadataRoute.Sitemap {
 			const { data } = matter(fs.readFileSync(path.join(dir, file), "utf8"));
 			return {
 				url: `${SITE_URL}/blog/${slug}`,
-				lastModified: parsePostDate(data.date) ?? new Date(),
+				lastModified: parsePostDate(data.updated ?? data.date),
 				changeFrequency: "yearly" as const,
 				priority: 0.5,
 			};
 		});
 }
 
+// Static routes carry no lastModified: stamping the build time on every deploy
+// teaches search engines to ignore the field.
 export default function sitemap(): MetadataRoute.Sitemap {
-	const now = new Date();
-
 	return [
 		...routes.map((route) => ({
 			url: `${SITE_URL}${route.path === "/" ? "" : route.path}`,
-			lastModified: now,
 			changeFrequency: route.changeFrequency,
 			priority: route.priority,
 		})),

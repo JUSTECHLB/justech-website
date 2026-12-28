@@ -11,6 +11,7 @@ import {
 	Clock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import HeroEyebrow from "@/components/marketing/hero-eyebrow";
 import { motion } from "framer-motion";
 import { discoveryLinkProps } from "@/lib/links";
 
@@ -50,14 +51,17 @@ export default function RevenueHero() {
 			<div className="container mx-auto relative z-10">
 				<div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						animate={{ opacity: 1, y: 0 }}
+						initial={{ y: 20 }}
+						animate={{ y: 0 }}
 						transition={{ duration: 0.8 }}
 						className="order-2 lg:order-1 space-y-8"
 					>
 						<h1 className="text-5xl md:text-6xl xl:text-7xl font-bold leading-[1.1] tracking-tight">
+							<HeroEyebrow>
+								Lead generation websites and SEO in Lebanon
+							</HeroEyebrow>
 							<span className="block text-white/80 font-light">
-								Turn your website
+								Turn your website{" "}
 							</span>
 							<motion.span
 								initial={{ backgroundPosition: "0% 50%" }}

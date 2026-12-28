@@ -56,7 +56,7 @@ export default function AwsDevOpsPage() {
 				id="schema-breadcrumb"
 			/>
 			<PageHero
-				eyebrow="AWS & DevOps"
+				eyebrow="AWS consulting and DevOps in Lebanon"
 				title={
 					<>
 						Deployments that stop being{" "}

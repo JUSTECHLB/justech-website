@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-	title: "Portfolio",
+	title: "Web & Software Portfolio",
 	description:
 		"Web and software projects delivered by JUSTECH for clients across Lebanon and MENA.",
 	path: "/portfolio",
