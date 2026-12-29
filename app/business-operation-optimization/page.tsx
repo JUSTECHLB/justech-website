@@ -12,7 +12,7 @@ import JsonLd from "@/components/seo/json-ld";
 import { serviceSchema } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata({
-	title: "Business Operation Optimization",
+	title: "Business Process Automation in Lebanon",
 	description:
 		"Odoo implementation, workflow automation, and internal systems that cut manual work. Measured in hours saved per week.",
 	path: "/business-operation-optimization",

@@ -54,7 +54,7 @@ export default function OdooPage() {
 				id="schema-breadcrumb"
 			/>
 			<PageHero
-				eyebrow="Odoo Implementation"
+				eyebrow="Odoo implementation in Lebanon"
 				title={
 					<>
 						One system instead of{" "}

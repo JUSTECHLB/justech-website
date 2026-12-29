@@ -14,6 +14,19 @@ export default {
 			},
 		],
 	},
+	// Blog posts moved from placeholder slugs to descriptive ones.
+	async redirects() {
+		return [
+			["first", "website-traffic-but-no-enquiries"],
+			["second", "ai-for-business-lebanon"],
+			["third", "fix-slow-website-core-web-vitals"],
+			["fourth", "ai-features-for-business-websites"],
+		].map(([from, to]) => ({
+			source: `/blog/${from}`,
+			destination: `/blog/${to}`,
+			permanent: true,
+		}));
+	},
 	// RFC 8288 Link headers so agents can find the machine-readable resources
 	// without guessing. The Markdown alternates are served by middleware.ts.
 	async headers() {

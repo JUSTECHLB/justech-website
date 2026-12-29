@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Code, Database, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import HeroEyebrow from "@/components/marketing/hero-eyebrow";
 import { useEffect, useState, useRef } from "react";
 import { discoveryLinkProps } from "@/lib/links";
 
@@ -26,6 +27,9 @@ export default function HeroSection() {
 				<div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
 					<div className="pt-0 lg:pt-0">
 						<h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+							<HeroEyebrow>
+								Software engineering company in Beirut
+							</HeroEyebrow>
 							Software that moves the{" "}
 							<span className="gradient-text">
 								number you care about

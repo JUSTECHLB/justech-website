@@ -74,6 +74,9 @@ export default function Navbar() {
 					</Link>
 
 					<button
+						type="button"
+						aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+						aria-expanded={mobileMenuOpen}
 						className="lg:hidden text-white"
 						onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
 					>
@@ -118,6 +121,8 @@ export default function Navbar() {
 					</Link>
 
 					<button
+						type="button"
+						aria-label="Close menu"
 						onClick={() => setMobileMenuOpen(false)}
 						className="p-2 rounded-full bg-dark-lighter border border-blue/20 hover:border-blue-light"
 					>

@@ -74,7 +74,7 @@ export default function WebDevelopmentPage() {
 			/>
 
 			<PageHero
-				eyebrow="Custom Software Development"
+				eyebrow="Custom software development in Lebanon"
 				title={
 					<>
 						Software built for the problem,{" "}

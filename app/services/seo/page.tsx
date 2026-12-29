@@ -58,7 +58,7 @@ export default function SEOPage() {
 			/>
 
 			<PageHero
-				eyebrow="Search Engine Optimization"
+				eyebrow="SEO in Lebanon"
 				title={
 					<>
 						Ranking for terms that{" "}

@@ -20,7 +20,7 @@ import JsonLd from "@/components/seo/json-ld";
 import { serviceSchema } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata({
-	title: "Technical Consultation",
+	title: "Technical Consultation for Software & Cloud",
 	description:
 		"A paid, fixed-fee technical consultation on your code, infrastructure, cloud, AWS and DevOps, or business automation. Ends in a written recommendation you own.",
 	path: "/consultation",
@@ -63,7 +63,7 @@ export default function ConsultationPage() {
 				id="schema-service"
 			/>
 			<PageHero
-				eyebrow="Service"
+				eyebrow="Technical consulting for software and cloud"
 				title={
 					<>
 						Technical{" "}

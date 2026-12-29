@@ -84,6 +84,7 @@ export default function Footer() {
 							<div className="flex space-x-4">
 								<Link
 									href="https://www.facebook.com/justechlb"
+									aria-label="JUSTECH on Facebook"
 									className="w-10 h-10 rounded-full bg-dark-lighter border border-blue/20 flex items-center justify-center hover:border-blue-light transition-colors"
 								>
 									<Facebook
@@ -93,6 +94,7 @@ export default function Footer() {
 								</Link>
 								<Link
 									href="https://www.instagram.com/justechlb"
+									aria-label="JUSTECH on Instagram"
 									className="w-10 h-10 rounded-full bg-dark-lighter border border-blue/20 flex items-center justify-center hover:border-blue-light transition-colors"
 								>
 									<Instagram
@@ -102,6 +104,7 @@ export default function Footer() {
 								</Link>
 								<Link
 									href="https://www.linkedin.com/company/justechlb"
+									aria-label="JUSTECH on LinkedIn"
 									className="w-10 h-10 rounded-full bg-dark-lighter border border-blue/20 flex items-center justify-center hover:border-blue-light transition-colors"
 								>
 									<Linkedin
@@ -195,10 +198,34 @@ export default function Footer() {
 							</li>
 							<li>
 								<Link
+									href="/services/web-development"
+									className="inline-block py-1 text-gray-400 hover:text-blue-light transition-colors"
+								>
+									Custom Software Development
+								</Link>
+							</li>
+							<li>
+								<Link
+									href="/services/seo"
+									className="inline-block py-1 text-gray-400 hover:text-blue-light transition-colors"
+								>
+									SEO
+								</Link>
+							</li>
+							<li>
+								<Link
 									href="/ai"
 									className="inline-block py-1 text-gray-400 hover:text-blue-light transition-colors"
 								>
 									AI &amp; Machine Learning
+								</Link>
+							</li>
+							<li>
+								<Link
+									href="/services"
+									className="inline-block py-1 text-gray-400 hover:text-blue-light transition-colors"
+								>
+									All Services
 								</Link>
 							</li>
 						</ul>

@@ -72,12 +72,13 @@ export default function RootLayout({
 				<JsonLd schema={organizationSchema} id="schema-organization" />
 				<JsonLd schema={websiteSchema} id="schema-website" />
 
-				{/* Google Analytics */}
+				{/* Google Analytics. Loaded once the page is idle: it is the largest
+				    script on the site and would compete with the first paint. */}
 				<Script
 					src="https://www.googletagmanager.com/gtag/js?id=G-HX43RFX1JP"
-					strategy="afterInteractive"
+					strategy="lazyOnload"
 				/>
-				<Script id="google-analytics" strategy="afterInteractive">
+				<Script id="google-analytics" strategy="lazyOnload">
 					{`
 						window.dataLayer = window.dataLayer || [];
 						function gtag(){dataLayer.push(arguments);}
